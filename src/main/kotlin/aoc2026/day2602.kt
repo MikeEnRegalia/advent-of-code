@@ -4,19 +4,11 @@ fun main() {
     val input = readln()
     val colors = "roygbvroygbv"
 
-    with (input) {
-        var i = 0
-        var d = 0
+    println(input.fold(0 to 0) { (i, d), c ->
+        colors.indexOf(c) to d + colors.indexOf(c, i + 1) - i
+    }.second)
 
-        forEach {
-            d += colors.indexOf(it, i + 1) - i
-            i = colors.indexOf(it)
-        }
-
-        println(d)
-    }
-
-    with (input.toMutableList()) {
+    with(input.toMutableList()) {
         var i = 0
         var d = 0
 
