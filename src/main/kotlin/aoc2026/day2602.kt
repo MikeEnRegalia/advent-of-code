@@ -1,32 +1,34 @@
 package aoc2026
 
 fun main() {
+    val input = readln()
     val colors = "roygbvroygbv"
-    val program = readln()
 
-    var oldColorIndex = 0
-    var traveled = 0
+    with (input) {
+        var i = 0
+        var d = 0
 
-    for (newColor in program) {
-        val newColorIndex = colors.indexOf(newColor)
-        traveled += colors.indexOf(newColor, oldColorIndex + 1) - oldColorIndex
-        oldColorIndex = newColorIndex
+        forEach {
+            d += colors.indexOf(it, i + 1) - i
+            i = colors.indexOf(it)
+        }
+
+        println(d)
     }
 
-    println(traveled)
+    with (input.toMutableList()) {
+        var i = 0
+        var d = 0
 
-    val programColors = program.toMutableList()
-    var traveled2 = 0
-    var colorIndex = 0
+        while (true) {
+            val options = colors.substring(i, i + 6)
+            val c = options.firstOrNull { it in this } ?: break
 
-    while (programColors.isNotEmpty()) {
-        val bestNextColors = colors.substring(colorIndex, colorIndex + 6)
-        val nextColor = bestNextColors.first { it in programColors }
+            i = colors.indexOf(c)
+            d += 6 - options.indexOf(c)
+            this -= c
+        }
 
-        colorIndex = colors.indexOf(nextColor)
-        traveled2 += 6 - bestNextColors.indexOf(nextColor)
-        programColors.removeAt(programColors.indexOf(nextColor))
+        println(d)
     }
-
-    println(traveled2)
 }
