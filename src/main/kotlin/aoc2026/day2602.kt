@@ -12,9 +12,9 @@ fun main() {
         var i = 0
         var d = 0
 
-        while (true) {
+        repeat(size) {
             val options = colors.substring(i, i + 6)
-            val c = options.firstOrNull { it in this } ?: break
+            val c = options.first { it in this }
 
             i = colors.indexOf(c)
             d += 6 - options.indexOf(c)
