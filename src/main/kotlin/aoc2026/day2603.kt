@@ -1,20 +1,24 @@
 package aoc2026
 
-import kotlin.math.min
+fun main() = generateSequence(::readLine).toList().let { grid ->
+    fun squares(x: Int, y: Int): Pair<Int, Int>? {
+        grid[y][x] == '#' || return null
 
-fun main() {
-    val grid = generateSequence(::readLine).toList()
+        var p1 = 0
+        var p2 = 0
 
-    fun countGrids(x: Int, y: Int): Int {
-        var count = 0
-        for (d in 1..<min(grid.size - x, grid.first().length - y)) {
-            if (sequenceOf(grid[y][x], grid[y + d][x], grid[y][x + d], grid[y + d][x + d]).all { it == '#' }) {
-                count++
-            }
+        for (d in 1..<grid.size) for (d1 in 1..d) {
+            val d2 = d - d1
+            sequenceOf(d1 to d2, d1 - d2 to d2 + d1, -d2 to d1)
+                .all { (dx, dy) -> y + dy in grid.indices && x + dx in grid.first().indices && grid[y + dy][x + dx] == '#' } || continue
+            if (d2 == 0) p1++
+            p2++
         }
-        return count
+        return p1 to p2
     }
 
-    val part1 = grid.flatMapIndexed { y, row -> row.mapIndexedNotNull { x, _ -> countGrids(x, y) } }.sum()
-    println(part1)
+    with(grid.flatMapIndexed { y, row -> row.mapIndexedNotNull { x, _ -> squares(x, y) } }) {
+        println(sumOf { it.first })
+        println(sumOf { it.second })
+    }
 }
