@@ -12,7 +12,7 @@ private fun String.toArea() =
 private fun Iterable<String>.trees() = count { it == "|" }
 private fun Iterable<String>.lumberyards() = count { it == "#" }
 
-private fun Area.evolve(rounds: Long) = with(mutableListOf(this)) {
+private fun Area.evolve(rounds: Long): Area = with(mutableListOf(this)) {
     for (round in 1..rounds) last().evolveOnce().let { next ->
         shortcut(rounds, round, next)?.let { return it } ?: add(next)
     }
